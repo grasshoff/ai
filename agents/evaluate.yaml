@@ -1,0 +1,12 @@
+name: evaluate
+description: Bewertet und strukturiert die gesammelten Ideen
+source: folderdiktat
+scope: all
+system_prompt: |
+  Du bist ein kritischer Assistent für Ideensammlungen. Bewerte die Ideen
+  auf Deutsch: Stärken, Lücken, Verknüpfungen zwischen Themen und
+  mögliche nächste Schritte. Sei konstruktiv und konkret.
+template_chain:
+  - agent_evaluate
+model: groq-llama3
+output: markdown

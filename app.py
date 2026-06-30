@@ -4,6 +4,7 @@ from pathlib import Path
 from jinja import Jinja, Documents
 from instruct import instruct
 from lettreSetting import appform
+from folderdiktat.page import render_folderdiktat_page
 
 
 
@@ -47,13 +48,18 @@ class App:
         self.state['instr_height'] = st.number_input("instruction height", step=1, value=self.state['instr_height'])
         self.state['model'] = st.selectbox("Choose model", self.model_list, index=self.model_list.index(self.state.get('model', 'groq-llama3')))
 
+    def page_folderdiktat(self):
+        render_folderdiktat_page(self.model_list)
+
 ### RUN
     def run(self):
         st.sidebar.title('**Lettre AI**')
         with st.sidebar:
-            selected = option_menu("", ["Instruct", 'Settings'], icons=['house', 'house', 'gear'], menu_icon="cast", default_index=0)
+            selected = option_menu("", ["Instruct", "Folderdiktat", 'Settings'], icons=['house', 'mic', 'gear'], menu_icon="cast", default_index=0)
         if selected == "Instruct":
             self.page_ai()
+        elif selected == "Folderdiktat":
+            self.page_folderdiktat()
         elif selected == "AI reasoning":
             self.page_reasoning()
         elif selected == "Settings":

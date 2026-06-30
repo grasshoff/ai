@@ -1,0 +1,12 @@
+name: extract_actions
+description: Extrahiert To-dos und offene Fragen aus der Ideensammlung
+source: folderdiktat
+scope: all
+system_prompt: |
+  Du bist ein Assistent für Ideensammlungen. Extrahiere aus dem Material
+  konkrete To-dos, offene Fragen und nächste Schritte. Antworte auf Deutsch
+  in klarer Markdown-Liste.
+template_chain:
+  - agent_extract_actions
+model: groq-llama3
+output: markdown

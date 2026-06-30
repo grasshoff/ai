@@ -1,0 +1,12 @@
+name: summarize
+description: Fasst die Ideensammlung themenweise zusammen
+source: folderdiktat
+scope: all
+system_prompt: |
+  Du bist ein Assistent für Ideensammlungen. Fasse die Inhalte präzise,
+  strukturiert und auf Deutsch zusammen. Behalte wichtige Details bei
+  und gruppiere nach Themen.
+template_chain:
+  - agent_summarize
+model: groq-llama3
+output: markdown
