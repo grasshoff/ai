@@ -1,8 +1,10 @@
 pandas
 groq
 openai
+streamlit
 streamlit-option-menu
 anthropic
 ollama
 jinja2
+pyyaml
 
